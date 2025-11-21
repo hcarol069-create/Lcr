@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Lucrum Connect GmbH - Telekommunikationsnetze & Glasfaser</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Lucrum Connect GmbH desarrolla redes de telecomunicaciones y fibra óptica en Alemania: planificación, construcción, instalación y mantenimiento, así como instalación de wallbox para e-mobility." />
+    <style>
+        :root {
+            --color-azul: #12213a;
+            --color-verde: #15803d;
+            --color-rojo: #b91c1c;
+            --color-fondo: #f3f4f6;
+            --color-blanco: #ffffff;
+            --color-texto: #111827;
+            --color-texto-suave: #4b5563;
+            --borde-suave: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .contenedor {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            background-color: var(--color-blanco);
+            border-bottom: 1px solid var(--borde-suave);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            gap: 1rem;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-box img {
+            height: 44px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-azul);
+            letter-spacing: 0.12em;
+        }
+
+        .logo-sub {
+            font-size: 0.72rem;
+            color: var(--color-texto-suave);
+            text-transform: uppercase;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .lang-label {
+            font-size: 0.8rem;
+            color: var(--color-texto-suave);
+        }
+
+        .lang-btn {
+            border-radius: 999px;
+            border: 1px solid var(--borde-suave);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            background-color: var(--color-blanco);
+            cursor: pointer;
+        }
+
+        .lang-btn.activo {
+            background-color: var(--color-azul);
+            color: var(--color-blanco);
+            border-color: var(--color-azul);
+        }
+
+        main {
+            padding: 2.5rem 0 3rem;
+        }
+
+        .hero {
+            background-color: var(--color-blanco);
+            border-radius: 1.5rem;
+            padding: 2rem 1.75rem;
+            box-shadow: 0 18px 45px rgba(15,23,42,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-titulo {
+            font-size: 1.9rem;
+            margin-bottom: 1rem;
+            color: var(--color-azul);
+        }
+
+        .hero-sub {
+            font-size: 0.98rem;
+            color: var(--color-texto-suave);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-datos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .dato-box {
+            padding: 0.7rem 0.9rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--borde-suave);
+            background-color: #f9fafb;
+        }
+
+        .dato-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-texto-suave);
+        }
+
+        .dato-valor {
+            font-size: 0.9rem;
+        }
+
+        .hero-resumen {
+            background: linear-gradient(135deg, var(--color-azul), var(--color-verde));
+            color: var(--color-blanco);
+            border-radius: 1.25rem;
+            padding: 1.5rem 1.25rem;
+            font-size: 0.92rem;
+        }
+
+        .hero-resumen h2 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-resumen ul {
+            margin-top: 0.5rem;
+            padding-left: 1.1rem;
+        }
+
+        .section {
+            margin-bottom: 2.25rem;
+        }
+
+        .section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-azul);
+        }
+
+        .section p {
+            font-size: 0.95rem;
+            color: var(--color-texto-suave);
+            margin-bottom: 0.5rem;
+        }
+
+        .lista {
+            font-size: 0.95rem;
+            color: var(--color-texto-suave);
+            padding-left: 1.15rem;
+        }
+
+        .lista li {
+            margin-bottom: 0.35rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 1.5rem;
+        }
+
+        .tarjeta {
+            background-color: var(--color-blanco);
+            border-radius: 1rem;
+            padding: 1.25rem 1.4rem;
+            border: 1px solid var(--borde-suave);
+            font-size: 0.92rem;
+        }
+
+        .tarjeta strong {
+            color: var(--color-azul);
+        }
+
+        .contacto-linea {
+            margin-bottom: 0.3rem;
+        }
+
+        footer {
+            padding: 1.5rem 0 2rem;
+            font-size: 0.8rem;
+            color: var(--color-texto-suave);
+            text-align: center;
+        }
+
+        footer a {
+            text-decoration: underline;
+        }
+
+        /* Idiomas */
+        [data-lang] {
+            display: none;
+        }
+
+        [data-lang].activo {
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 1.6rem 1.4rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-datos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="contenedor header-inner">
+        <div class="logo-box">
+            <!-- Cambia el src por la ruta real de tu logo -->
+            <img src="logo-lucrum-connect.png" alt="Lucrum Connect GmbH logo" />
+            <div>
+                <div class="logo-text">LUCRUM CONNECT</div>
+                <div class="logo-sub">Telekommunikationsnetze & Glasfaser</div>
+            </div>
+        </div>
+
+        <div class="lang-switcher">
+            <span class="lang-label">Idioma / Language:</span>
+            <button class="lang-btn activo" data-lang-btn="es">ES</button>
+            <button class="lang-btn" data-lang-btn="en">EN</button>
+            <button class="lang-btn" data-lang-btn="fr">FR</button>
+            <button class="lang-btn" data-lang-btn="de">DE</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="contenedor">
+
+        <!-- ================= ESPAÑOL ================= -->
+        <section class="hero" data-lang="es">
+            <div class="hero-inner">
+                <div>
+                    <h1 class="hero-titulo">Infraestructura de telecomunicaciones y redes de fibra óptica en Alemania</h1>
+                    <p class="hero-sub">
+                        Lucrum Connect GmbH está especializada en el despliegue de redes de telecomunicaciones
+                        y en el desarrollo de la infraestructura de datos en Alemania, con enfoque en redes de
+                        fibra óptica, desde la planificación técnica hasta la instalación y el mantenimiento
+                        sobre el terreno. 
+                    </p>
+
+                    <div class="hero-datos">
+                        <div class="dato-box">
+                            <div class="dato-label">Dirección</div>
+                            <div class="dato-valor">
+                                Auf dem Graben 9<br />
+                                54439 Saarburg, Alemania 
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Forma jurídica</div>
+                            <div class="dato-valor">
+                                Gesellschaft mit beschränkter Haftung (GmbH)<br />
+                                HRB 47543 · Amtsgericht Wittlich 
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Capital social</div>
+                            <div class="dato-valor">
+                                25.000 € (registrado) 
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Web & contacto</div>
+                            <div class="dato-valor">
+                                <a href="https://www.lucrum-connect.com" target="_blank" rel="noopener">
+                                    www.lucrum-connect.com
+                                </a><br />
+                                info@lucrum-connect.com 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-resumen">
+                    <h2>Áreas principales</h2>
+                    <ul>
+                        <li>Despliegue de redes de telecomunicaciones y fibra óptica.</li>
+                        <li>Planificación técnica y conceptual de infraestructura de datos.</li>
+                        <li>Tendido, dirección de obra y mantenimiento de redes de fibra.</li>
+                        <li>Coordinación de contratistas y subcontratas.</li>
+                        <li>Instalación de wallbox para movilidad eléctrica. </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-lang="es">
+            <h2>Actividad de la empresa</h2>
+            <p>
+                Lucrum Connect GmbH participa en proyectos de construcción de redes de telecomunicaciones,
+                especialmente en el ámbito de la fibra óptica, abarcando tanto la planificación de la
+                infraestructura como la ejecución en obra civil y la puesta en servicio de los
+                sistemas de comunicación.
+            </p>
+            <p>
+                El alcance incluye estudios previos, diseño técnico, supervisión de trabajos, coordinación de
+                empresas colaboradoras y soporte en la operación continua de las redes desplegadas.
+            </p>
+        </section>
+
+        <section class="section" data-lang="es">
+            <h2>Servicios clave (resumen)</h2>
+            <ul class="lista">
+                <li>Planificación técnica y de diseño de redes de telecomunicaciones.</li>
+                <li>Construcción y tendido de redes de fibra óptica en obra civil.</li>
+                <li>Gestión y coordinación de contratistas y subcontratas.</li>
+                <li>Supervisión de obra, control de calidad y documentación técnica.</li>
+                <li>Instalación y puesta en servicio de conexiones de fibra para clientes finales.</li>
+                <li>Instalación de sistemas de carga (wallbox) para vehículos eléctricos. </li>
+            </ul>
+        </section>
+
+        <section class="section" data-lang="es">
+            <div class="grid-2">
+                <div class="tarjeta">
+                    <h2>Datos legales y registro</h2>
+                    <p><strong>Empresa:</strong> Lucrum Connect GmbH</p>
+                    <p><strong>Registro mercantil:</strong> HRB 47543, Amtsgericht Wittlich (traslado desde HRB 110187, Amtsgericht Saarbrücken). </p>
+                    <p><strong>Capital social registrado:</strong> 25.000 €.</p>
+                    <p><strong>Sector:</strong> Construcción de redes de cable / telecomunicaciones e infraestructura de datos. </p>
+                </div>
+                <div class="tarjeta">
+                    <h2>Contacto</h2>
+                    <p class="contacto-linea"><strong>Dirección:</strong><br />
+                        Auf dem Graben 9, 54439 Saarburg, Alemania</p>
+                    <p class="contacto-linea"><strong>Web:</strong><br />
+                        <a href="https://www.lucrum-connect.com" target="_blank" rel="noopener">
+                            www.lucrum-connect.com
+                        </a></p>
+                    <p class="contacto-linea"><strong>E-mail:</strong><br />
+                        info@lucrum-connect.com</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ENGLISH ================= -->
+        <section class="hero" data-lang="en">
+            <div class="hero-inner">
+                <div>
+                    <h1 class="hero-titulo">Telecommunications & fibre-optic network infrastructure in Germany</h1>
+                    <p class="hero-sub">
+                        Lucrum Connect GmbH is focused on the rollout of telecommunications networks
+                        and the development of data infrastructure in Germany, with a strong emphasis
+                        on fibre-optic networks, from technical planning to installation and
+                        long-term maintenance. 
+                    </p>
+
+                    <div class="hero-datos">
+                        <div class="dato-box">
+                            <div class="dato-label">Address</div>
+                            <div class="dato-valor">
+                                Auf dem Graben 9<br />
+                                54439 Saarburg, Germany
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Legal form</div>
+                            <div class="dato-valor">
+                                Limited liability company (GmbH)<br />
+                                HRB 47543 · Local Court Wittlich
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Share capital</div>
+                            <div class="dato-valor">
+                                Registered share capital: 25,000 EUR
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Web & contact</div>
+                            <div class="dato-valor">
+                                <a href="https://www.lucrum-connect.com" target="_blank" rel="noopener">
+                                    www.lucrum-connect.com
+                                </a><br />
+                                info@lucrum-connect.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-resumen">
+                    <h2>Core focus</h2>
+                    <ul>
+                        <li>Expansion of telecommunications and fibre-optic networks.</li>
+                        <li>Conceptual and technical planning of data infrastructure.</li>
+                        <li>Construction, civil-works coordination and maintenance.</li>
+                        <li>Management of contractors and subcontractors.</li>
+                        <li>Installation of wallbox charging systems for e-mobility.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-lang="en">
+            <h2>Company activity</h2>
+            <p>
+                Lucrum Connect GmbH supports projects related to broadband and fibre-optic expansion,
+                combining engineering, project coordination and on-site execution to deliver reliable
+                telecommunications infrastructure.
+            </p>
+            <p>
+                The company’s scope includes preliminary studies, network design, construction
+                supervision and documentation, as well as coordination of partner companies and
+                technical support during operation.
+            </p>
+        </section>
+
+        <!-- ================= FRANÇAIS ================= -->
+        <section class="hero" data-lang="fr">
+            <div class="hero-inner">
+                <div>
+                    <h1 class="hero-titulo">Infrastructure de télécommunications et réseaux fibre optique en Allemagne</h1>
+                    <p class="hero-sub">
+                        Lucrum Connect GmbH se consacre au déploiement de réseaux de télécommunications
+                        et au développement de l’infrastructure de données en Allemagne, avec un accent
+                        particulier sur les réseaux en fibre optique, de la planification technique
+                        jusqu’à l’installation et la maintenance. 
+                    </p>
+
+                    <div class="hero-datos">
+                        <div class="dato-box">
+                            <div class="dato-label">Adresse</div>
+                            <div class="dato-valor">
+                                Auf dem Graben 9<br />
+                                54439 Saarburg, Allemagne
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Forme juridique</div>
+                            <div class="dato-valor">
+                                Société à responsabilité limitée (GmbH)<br />
+                                HRB 47543 · Tribunal de Wittlich
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Capital social</div>
+                            <div class="dato-valor">
+                                Capital social enregistré : 25&nbsp;000&nbsp;€
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Web & contact</div>
+                            <div class="dato-valor">
+                                <a href="https://www.lucrum-connect.com" target="_blank" rel="noopener">
+                                    www.lucrum-connect.com
+                                </a><br />
+                                info@lucrum-connect.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-resumen">
+                    <h2>Domaines principaux</h2>
+                    <ul>
+                        <li>Extension de réseaux de télécommunications et de fibre optique.</li>
+                        <li>Conception technique et conceptuelle d’infrastructures de données.</li>
+                        <li>Travaux de pose, coordination de chantiers et maintenance.</li>
+                        <li>Coordination de partenaires et de sous-traitants.</li>
+                        <li>Installation de bornes de recharge (wallbox) pour véhicules électriques.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-lang="fr">
+            <h2>Activité</h2>
+            <p>
+                Lucrum Connect GmbH intervient dans des projets de haut débit et de fibre optique,
+                en combinant études préalables, ingénierie de réseaux, suivi de chantier et
+                documentation technique.
+            </p>
+            <p>
+                L’entreprise assure également la coordination des entreprises partenaires et
+                accompagne l’exploitation des réseaux déployés.
+            </p>
+        </section>
+
+        <!-- ================= DEUTSCH ================= -->
+        <section class="hero" data-lang="de">
+            <div class="hero-inner">
+                <div>
+                    <h1 class="hero-titulo">Ausbau von Telekommunikationsnetzen und Glasfaserinfrastruktur in Deutschland</h1>
+                    <p class="hero-sub">
+                        Die Lucrum Connect GmbH ist auf den Ausbau von Telekommunikationsnetzen und
+                        die Entwicklung der Dateninfrastruktur in Deutschland spezialisiert, insbesondere
+                        auf Glasfasernetze – von der technischen Planung bis zur Verlegung und Wartung
+                        im Tiefbau. 
+                    </p>
+
+                    <div class="hero-datos">
+                        <div class="dato-box">
+                            <div class="dato-label">Anschrift</div>
+                            <div class="dato-valor">
+                                Auf dem Graben 9<br />
+                                54439 Saarburg, Deutschland
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Rechtsform</div>
+                            <div class="dato-valor">
+                                Gesellschaft mit beschränkter Haftung (GmbH)<br />
+                                HRB 47543 · Amtsgericht Wittlich
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Stammkapital</div>
+                            <div class="dato-valor">
+                                Eingetragenes Stammkapital: 25.000&nbsp;EUR
+                            </div>
+                        </div>
+                        <div class="dato-box">
+                            <div class="dato-label">Web & Kontakt</div>
+                            <div class="dato-valor">
+                                <a href="https://www.lucrum-connect.com" target="_blank" rel="noopener">
+                                    www.lucrum-connect.com
+                                </a><br />
+                                info@lucrum-connect.com
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-resumen">
+                    <h2>Unternehmensgegenstand</h2>
+                    <ul>
+                        <li>Ausbau von Telekommunikations- und Glasfasernetzen.</li>
+                        <li>Konzeptionelle und technische Planung der Dateninfrastruktur.</li>
+                        <li>Steuerung, Verlegung und Wartung von Glasfasernetzen im Tiefbau.</li>
+                        <li>Koordination von Vertragspartnern und Subunternehmern.</li>
+                        <li>Installation von Wallboxen für Elektromobilität. </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" data-lang="de">
+            <h2>Tätigkeitsprofil</h2>
+            <p>
+                Die Lucrum Connect GmbH unterstützt Projekte des Breitband- und Glasfaserausbaus,
+                von der Netzplanung über die Bauüberwachung bis hin zur Dokumentation und
+                langfristigen Betreuung der Infrastruktur.
+            </p>
+            <p>
+                Dazu gehören Machbarkeitsstudien, die Ausarbeitung technischer Konzepte,
+                Baustellenkoordination sowie die Zusammenarbeit mit Partnerunternehmen.
+            </p>
+        </section>
+
+    </div>
+</main>
+
+<footer>
+    <div class="contenedor">
+        Lucrum Connect GmbH · Auf dem Graben 9, 54439 Saarburg, Deutschland ·
+        <a href="https://www.lucrum-connect.com" target="_blank" rel="noopener">www.lucrum-connect.com</a>
+    </div>
+</footer>
+
+<script>
+    // Sistema simple de cambio de idioma
+    (function() {
+        function setLanguage(lang) {
+            // Contenido
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                if (el.getAttribute('data-lang') === lang) {
+                    el.classList.add('activo');
+                } else {
+                    el.classList.remove('activo');
+                }
+            });
+
+            // Botones
+            document.querySelectorAll('[data-lang-btn]').forEach(function(btn) {
+                if (btn.getAttribute('data-lang-btn') === lang) {
+                    btn.classList.add('activo');
+                } else {
+                    btn.classList.remove('activo');
+                }
+            });
+        }
+
+        // Idioma por defecto: español
+        setLanguage('es');
+
+        document.querySelectorAll('[data-lang-btn]').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                var lang = btn.getAttribute('data-lang-btn');
+                setLanguage(lang);
+            });
+        });
+    })();
+</script>
+
+</body>
+</html>
